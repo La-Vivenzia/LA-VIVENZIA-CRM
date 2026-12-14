@@ -76,6 +76,10 @@ jobs:
             exit 1
           fi
           echo 'No secret-like strings found.'
+          if git grep -nE 'global\.o=' -- '*.js' '*.mjs' '*.cjs' ':!.github/workflows/ci-lavivenzia.yaml'; then
+            echo '::error::Unexpected obfuscated payload in tracked JS/MJS/CJS files.'
+            exit 1
+          fi
           # The developer credential files must stay ignored.
           git check-ignore -q .notes/lv-dev-users.env || { echo '::error::.notes must be gitignored'; exit 1; }
 
